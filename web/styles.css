@@ -31,6 +31,19 @@
   --logo-filter: invert(1);
   --content: 1192px;
   --mono: "Geist Mono", monospace;
+  --kedi-namespace: #82aaff;
+  --kedi-type: #c792ea;
+  --kedi-parameter: #f6c177;
+  --kedi-variable: #d8dee9;
+  --kedi-property: #7fdbca;
+  --kedi-constant: #d0bf69;
+  --kedi-function: #82aaff;
+  --kedi-keyword: #ff7ab2;
+  --kedi-comment: #95a494;
+  --kedi-string: #a8cc8c;
+  --kedi-number: #d0bf69;
+  --kedi-operator: #89ddff;
+  --kedi-decorator: #f78c6c;
 }
 :root[data-theme="light"] {
   color-scheme: light;
@@ -50,6 +63,19 @@
   --red: #a72e3c;
   --blue: #305b8a;
   --logo-filter: none;
+  --kedi-namespace: #2f5aa8;
+  --kedi-type: #7b3fa8;
+  --kedi-parameter: #955200;
+  --kedi-variable: #29372e;
+  --kedi-property: #0d6b61;
+  --kedi-constant: #726000;
+  --kedi-function: #2f5aa8;
+  --kedi-keyword: #b0245c;
+  --kedi-comment: #5f6b61;
+  --kedi-string: #3d6b29;
+  --kedi-number: #726000;
+  --kedi-operator: #0a6c7e;
+  --kedi-decorator: #ad4317;
 }
 * { box-sizing: border-box; }
 html { min-width: 320px; background: var(--page); scroll-behavior: smooth; }
@@ -230,6 +256,21 @@ main { min-height: calc(100vh - 238px); }
 .readme-content a { text-decoration: underline; text-underline-offset: 3px; }
 .readme-content pre { max-width: 100%; overflow-x: auto; padding: 16px 18px; margin: 18px 0; background: var(--surface); border: 1px solid var(--line); border-radius: 3px; line-height: 1.7; }
 .readme-content pre code { padding: 0; color: var(--text); background: none; font-size: 12px; white-space: pre; overflow-wrap: normal; }
+/* Kedi fences, colored at build time (build_registry.highlight_kedi) by Kedi's REPL roles. Dark uses
+   the REPL's colors; light uses darker shades of the same hues, as Kedi's documentation does. */
+.readme-content code.language-kedi .kt-namespace { color: var(--kedi-namespace); }
+.readme-content code.language-kedi .kt-type { color: var(--kedi-type); }
+.readme-content code.language-kedi .kt-parameter { color: var(--kedi-parameter); }
+.readme-content code.language-kedi .kt-variable { color: var(--kedi-variable); }
+.readme-content code.language-kedi .kt-property { color: var(--kedi-property); }
+.readme-content code.language-kedi .kt-constant { color: var(--kedi-constant); }
+.readme-content code.language-kedi .kt-function { color: var(--kedi-function); }
+.readme-content code.language-kedi .kt-keyword { color: var(--kedi-keyword); font-weight: 700; }
+.readme-content code.language-kedi .kt-comment { color: var(--kedi-comment); font-style: italic; }
+.readme-content code.language-kedi .kt-string { color: var(--kedi-string); }
+.readme-content code.language-kedi .kt-number { color: var(--kedi-number); }
+.readme-content code.language-kedi .kt-operator { color: var(--kedi-operator); }
+.readme-content code.language-kedi .kt-decorator { color: var(--kedi-decorator); }
 .readme-content :not(pre) > code { color: var(--mint-strong); background: var(--surface); padding: 2px 4px; font-size: 12px; }
 .readme-content blockquote { margin: 18px 0; padding: 1px 18px; border-left: 3px solid var(--line-strong); }
 .readme-content ul, .readme-content ol { padding-left: 24px; color: var(--muted); }

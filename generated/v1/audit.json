@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "registry_revision": "sha256:3b539a453998818dd3a9f83e487c1afb523c5228ac4c9b47920a5085e794bf9a",
+  "registry_revision": "sha256:cadbdbb1794baeb27508e95b43523ddaec865a596b1c5a32e438c751782e87ef",
   "entries": [
     {
       "name": "logfire",

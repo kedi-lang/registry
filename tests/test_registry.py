@@ -2,6 +2,7 @@ from __future__ import annotations
 
 import importlib.util
 import json
+import re
 import threading
 import unittest
 from html.parser import HTMLParser
@@ -264,7 +265,6 @@ class PackageDetailsTests(unittest.TestCase):
             "<ul>",
             "<table>",
             'class="language-kedi"',
-            "&gt; import: tmdb",
             'href="#readme-usage"',
         ):
             self.assertIn(markup, html)
@@ -277,6 +277,26 @@ class PackageDetailsTests(unittest.TestCase):
             'src="https://raw.githubusercontent.com/org/registry/main/packages/tmdb/images/logo.png"',
             html,
         )
+
+    def test_kedi_fences_are_colored_by_kedis_tree_sitter_tokens(self) -> None:
+        html = builder.render_readme(
+            '```kedi\n> import: tmdb\n[answer] << Find "Dune" <city>.\n= `answer.upper()`\n```\n'
+            "```python\nimport kedi\n```\n",
+            file_base="https://github.com/org/registry/blob/main/packages/tmdb/",
+            image_base="https://raw.githubusercontent.com/org/registry/main/packages/tmdb/",
+        )
+        kedi = html.split('<code class="language-python">')[0]
+        self.assertIn('<code class="language-kedi">', kedi)
+        self.assertIn('<span class="kt-namespace">tmdb</span>', kedi)
+        self.assertIn('<span class="kt-keyword">&lt;&lt;</span><span class="kt-string"> Find "Dune" </span>', kedi)
+        # Every class is one of the REPL's roles the stylesheet colors.
+        classes = set(re.findall(r'class="(kt-[a-z]+)"', kedi))
+        stylesheet = (ROOT / "web" / "styles.css").read_text()
+        self.assertTrue(classes)
+        for class_name in classes:
+            self.assertIn(f"code.language-kedi .{class_name} ", stylesheet)
+        # Other languages stay plain, escaped text.
+        self.assertIn('<code class="language-python">import kedi\n</code>', html)
 
     def test_markdown_cannot_inject_html_or_unsafe_links(self) -> None:
         source = """<script>alert(1)</script>

@@ -5,6 +5,7 @@ from __future__ import annotations
 
 import argparse
 import hashlib
+from html import escape
 import json
 import re
 import shutil
@@ -15,6 +16,8 @@ from urllib.error import URLError
 from urllib.parse import quote, unquote, urljoin, urlsplit
 from urllib.request import Request, urlopen
 
+from kedi.idle_input import _TOKEN_STYLES
+from kedi.lsp.features import SEMANTIC_TOKEN_TYPES, compute_semantic_tokens_full
 from kedi.package_manifest import load_package_manifest, parse_python_requirement
 from markdown_it import MarkdownIt
 
@@ -275,8 +278,61 @@ def python_classifiers(requirement: str | None) -> list[str]:
     ]
 
 
+# Kedi fences are colored as Kedi's REPL and documentation color them: tokens from Kedi's own
+# tree-sitter pipeline (tree-sitter-kedi's highlight query, embedded Python by tree-sitter-python),
+# each with the REPL's role as its class (kt-keyword, kt-string, ...); web/styles.css colors them.
+_TOKEN_CLASSES = {
+    token_type: "kt-" + style.removeprefix("class:kedi.") for token_type, style in _TOKEN_STYLES.items()
+}
+
+
+def _utf16_index(line: str, column: int) -> int:
+    """The string index of a UTF-16 column, the unit semantic tokens count in."""
+    units = 0
+    for index, character in enumerate(line):
+        if units >= column:
+            return index
+        units += 2 if ord(character) > 0xFFFF else 1
+    return len(line)
+
+
+def highlight_kedi(source: str) -> str:
+    """Kedi source as HTML, one span per semantic token."""
+    lines = source.split("\n")
+    spans: list[list[tuple[int, int, str]]] = [[] for _ in lines]
+    data = compute_semantic_tokens_full(source, None).data
+    line_number = column = 0
+    for offset in range(0, len(data), 5):
+        delta_line, delta_column, length, token_type = data[offset : offset + 4]
+        line_number += delta_line
+        column = column + delta_column if delta_line == 0 else delta_column
+        line = lines[line_number]
+        start, end = _utf16_index(line, column), _utf16_index(line, column + length)
+        spans[line_number].append((start, end, _TOKEN_CLASSES[SEMANTIC_TOKEN_TYPES[token_type]]))
+    rendered = []
+    for line, line_spans in zip(lines, spans, strict=True):
+        html, cursor = [], 0
+        for start, end, class_name in sorted(line_spans):
+            start = max(start, cursor)
+            if end <= start:
+                continue
+            html.append(escape(line[cursor:start], quote=False))
+            html.append(f'<span class="{class_name}">{escape(line[start:end], quote=False)}</span>')
+            cursor = end
+        html.append(escape(line[cursor:], quote=False))
+        rendered.append("".join(html))
+    return "\n".join(rendered)
+
+
+def _highlight_fence(code: str, language: str, attributes: str) -> str:
+    del attributes
+    return highlight_kedi(code) if language == "kedi" else ""
+
+
 def render_readme(text: str, *, file_base: str, image_base: str) -> str:
-    parser = MarkdownIt("commonmark", {"html": False}).enable(["table", "strikethrough"])
+    parser = MarkdownIt("commonmark", {"html": False, "highlight": _highlight_fence}).enable(
+        ["table", "strikethrough"]
+    )
     tokens = parser.parse(text)
     headings: set[str] = set()
     for index, token in enumerate(tokens):
