@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "registry_revision": "sha256:1773dcedf6c08bb50952344f1f1f3caa7fce5fecb439d3a15a78e91404c4839c",
+  "registry_revision": "sha256:3b539a453998818dd3a9f83e487c1afb523c5228ac4c9b47920a5085e794bf9a",
   "entries": [
     {
       "name": "logfire",
@@ -11,10 +11,18 @@
     },
     {
       "name": "pi",
+      "version": "0.1.1",
+      "repository": "https://github.com/kedi-lang/json-rpc",
+      "verified_commit": "ae58e1d5f106d62e505367696be8e27f82ceaa3e",
+      "status": "active"
+    },
+    {
+      "name": "pi",
       "version": "0.1.0",
       "repository": "https://github.com/kedi-lang/json-rpc",
       "verified_commit": "e483844cf12fca56c131a8a8a03c1ca5e40948a7",
-      "status": "active"
+      "status": "superseded",
+      "reason": "0.1.1 identifies the bridge's model requests as kedi-pi, with pi's install report and attribution off."
     },
     {
       "name": "tmdb",

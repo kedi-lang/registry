@@ -48,10 +48,10 @@ cached until the bridge changes.
 
 ## Network
 
-The bridge talks only to the model providers you name. pi identifies itself with a
-`User-Agent` of `pi/<version>`, and adds pi's attribution headers for OpenRouter,
-NVIDIA NIM and OpenCode only. The bridge never runs pi's interactive mode, so pi's
-install report and update checks are never sent.
+The bridge talks only to the model providers you name. Its requests carry a
+`User-Agent` of `kedi-pi/<version>`, and kedi-pi as the attribution of the providers
+that take one (OpenRouter, NVIDIA NIM, OpenCode). pi's own attribution and install
+report are off, and pi's update checks never run.
 
 ## License
 

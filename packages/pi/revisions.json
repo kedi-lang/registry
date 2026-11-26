@@ -1,0 +1,12 @@
+{
+  "schema_version": 1,
+  "revisions": [
+    {
+      "version": "0.1.0",
+      "repository": "https://github.com/kedi-lang/json-rpc",
+      "verified_commit": "e483844cf12fca56c131a8a8a03c1ca5e40948a7",
+      "status": "superseded",
+      "reason": "0.1.1 identifies the bridge's model requests as kedi-pi, with pi's install report and attribution off."
+    }
+  ]
+}
