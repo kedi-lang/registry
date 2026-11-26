@@ -1,0 +1,14 @@
+{
+  "schema_version": 1,
+  "name": "pi",
+  "version": "0.1.0",
+  "description": "Run Kedi programs on the pi coding agent: > import: pi, then > agent: pi. pi's tools, MCP servers, sessions and media run under Kedi's approval, hooks and budgets.",
+  "author": {
+    "name": "Kedi Programming Language",
+    "contact": "https://github.com/kedi-lang/json-rpc/issues"
+  },
+  "repository": "https://github.com/kedi-lang/json-rpc",
+  "verified_commit": "e483844cf12fca56c131a8a8a03c1ca5e40948a7",
+  "package_manifest_path": "packages/pi/package.kedi",
+  "status": "active"
+}
