@@ -1,7 +1,23 @@
 {
   "schema_version": 1,
-  "registry_revision": "sha256:2889750f8ebca18dfd999f977b61025a0f6bbd8784af34ba36df8211233bce25",
+  "registry_revision": "sha256:8f912b8f625b0ec025e45dc7b064e0aae0c584ab0c4be83dd25dfdef36cb6047",
   "packages": [
+    {
+      "schema_version": 1,
+      "name": "fast_agent",
+      "version": "0.1.0",
+      "description": "Run Kedi programs on fast-agent: > import: fast_agent, then > agent: fast_agent. Every model request fast-agent makes is admitted by Kedi, its code mode runs under Kedi's approval, and fast-agent runs in an environment of the package's own.",
+      "author": {
+        "name": "Kedi Programming Language",
+        "contact": "https://github.com/kedi-lang/json-rpc/issues"
+      },
+      "repository": "https://github.com/kedi-lang/json-rpc",
+      "verified_commit": "f19dcdf969f1cd19561803d5d0a5a3527fe922d8",
+      "package_manifest_path": "packages/fast_agent/package.kedi",
+      "status": "active",
+      "registry_manifest_digest": "sha256:4c15cacabde0eda1a67c33c26a8c41b4331291538b53dee89b6cd22668825d17",
+      "registry_revision": "sha256:8f912b8f625b0ec025e45dc7b064e0aae0c584ab0c4be83dd25dfdef36cb6047"
+    },
     {
       "schema_version": 1,
       "name": "hermes",
@@ -16,7 +32,7 @@
       "package_manifest_path": "packages/hermes/package.kedi",
       "status": "active",
       "registry_manifest_digest": "sha256:2d550db302c1cc9b929e552de0cc4438f28dec36ec8fe8558c2df120823a36d0",
-      "registry_revision": "sha256:2889750f8ebca18dfd999f977b61025a0f6bbd8784af34ba36df8211233bce25"
+      "registry_revision": "sha256:8f912b8f625b0ec025e45dc7b064e0aae0c584ab0c4be83dd25dfdef36cb6047"
     },
     {
       "schema_version": 1,
@@ -32,7 +48,7 @@
       "package_manifest_path": "library/logfire/package.kedi",
       "status": "active",
       "registry_manifest_digest": "sha256:139467fa98baae2be340d5d17bf55977125e9b2214eabbcace12e9d088abcbf7",
-      "registry_revision": "sha256:2889750f8ebca18dfd999f977b61025a0f6bbd8784af34ba36df8211233bce25"
+      "registry_revision": "sha256:8f912b8f625b0ec025e45dc7b064e0aae0c584ab0c4be83dd25dfdef36cb6047"
     },
     {
       "schema_version": 1,
@@ -48,7 +64,7 @@
       "package_manifest_path": "packages/pi/package.kedi",
       "status": "active",
       "registry_manifest_digest": "sha256:8c0de6537c2923c224cebee842da031dfd576e832e00cee87c5d4ec5f0c0dcd6",
-      "registry_revision": "sha256:2889750f8ebca18dfd999f977b61025a0f6bbd8784af34ba36df8211233bce25"
+      "registry_revision": "sha256:8f912b8f625b0ec025e45dc7b064e0aae0c584ab0c4be83dd25dfdef36cb6047"
     },
     {
       "schema_version": 1,
@@ -64,7 +80,7 @@
       "package_manifest_path": "library/tmdb/package.kedi",
       "status": "active",
       "registry_manifest_digest": "sha256:31dbf4f5101bef2adaf0cc13dce03d88f7f804f23698df9ae40edafc254d0754",
-      "registry_revision": "sha256:2889750f8ebca18dfd999f977b61025a0f6bbd8784af34ba36df8211233bce25"
+      "registry_revision": "sha256:8f912b8f625b0ec025e45dc7b064e0aae0c584ab0c4be83dd25dfdef36cb6047"
     }
   ]
 }
