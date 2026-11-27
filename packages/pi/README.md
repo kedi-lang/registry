@@ -21,8 +21,7 @@ kedi add pi
 
 The agent is pi's TypeScript SDK (`@earendil-works/pi-coding-agent` 1.5.2) behind
 Kedi's [JSON-RPC bridge protocol](https://github.com/kedi-lang/json-rpc), bundled into
-one `bridge.mjs`. It needs Node.js 22.18 or newer on `PATH`, and a Kedi version with
-package adapters: Kedi's `stable` branch until its next release.
+one `bridge.mjs`. It needs Node.js 22.18 or newer on `PATH`, and Kedi 0.1.6 or newer.
 
 ## Credentials
 

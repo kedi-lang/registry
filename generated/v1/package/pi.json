@@ -12,5 +12,5 @@
   "package_manifest_path": "packages/pi/package.kedi",
   "status": "active",
   "registry_manifest_digest": "sha256:8e6a46e379e19ec3ea1eece4108eac99d507fb0631beaa651caace956cff2259",
-  "registry_revision": "sha256:cadbdbb1794baeb27508e95b43523ddaec865a596b1c5a32e438c751782e87ef"
+  "registry_revision": "sha256:8c0e5caba217a0281cd264229b226839c216ad4a31d8266a3497cf2d688e0d8f"
 }
