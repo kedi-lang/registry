@@ -1,7 +1,23 @@
 {
   "schema_version": 1,
-  "registry_revision": "sha256:8c0e5caba217a0281cd264229b226839c216ad4a31d8266a3497cf2d688e0d8f",
+  "registry_revision": "sha256:2889750f8ebca18dfd999f977b61025a0f6bbd8784af34ba36df8211233bce25",
   "packages": [
+    {
+      "schema_version": 1,
+      "name": "hermes",
+      "version": "0.1.0",
+      "description": "Run Kedi programs on Hermes Agent (Nous Research): > import: hermes, then > agent: hermes. Every model request Hermes makes is admitted by Kedi, and Hermes runs in an environment of the package's own.",
+      "author": {
+        "name": "Kedi Programming Language",
+        "contact": "https://github.com/kedi-lang/json-rpc/issues"
+      },
+      "repository": "https://github.com/kedi-lang/json-rpc",
+      "verified_commit": "0e8b80cb9b1b96c237afe52b74e9b254f8102720",
+      "package_manifest_path": "packages/hermes/package.kedi",
+      "status": "active",
+      "registry_manifest_digest": "sha256:2d550db302c1cc9b929e552de0cc4438f28dec36ec8fe8558c2df120823a36d0",
+      "registry_revision": "sha256:2889750f8ebca18dfd999f977b61025a0f6bbd8784af34ba36df8211233bce25"
+    },
     {
       "schema_version": 1,
       "name": "logfire",
@@ -16,23 +32,23 @@
       "package_manifest_path": "library/logfire/package.kedi",
       "status": "active",
       "registry_manifest_digest": "sha256:139467fa98baae2be340d5d17bf55977125e9b2214eabbcace12e9d088abcbf7",
-      "registry_revision": "sha256:8c0e5caba217a0281cd264229b226839c216ad4a31d8266a3497cf2d688e0d8f"
+      "registry_revision": "sha256:2889750f8ebca18dfd999f977b61025a0f6bbd8784af34ba36df8211233bce25"
     },
     {
       "schema_version": 1,
       "name": "pi",
-      "version": "0.1.1",
+      "version": "0.1.2",
       "description": "Run Kedi programs on the pi coding agent: > import: pi, then > agent: pi. pi's tools, MCP servers, sessions and media run under Kedi's approval, hooks and budgets.",
       "author": {
         "name": "Kedi Programming Language",
         "contact": "https://github.com/kedi-lang/json-rpc/issues"
       },
       "repository": "https://github.com/kedi-lang/json-rpc",
-      "verified_commit": "ae58e1d5f106d62e505367696be8e27f82ceaa3e",
+      "verified_commit": "049ddc679f6b9fea6d1328b35825278212d13fea",
       "package_manifest_path": "packages/pi/package.kedi",
       "status": "active",
-      "registry_manifest_digest": "sha256:8e6a46e379e19ec3ea1eece4108eac99d507fb0631beaa651caace956cff2259",
-      "registry_revision": "sha256:8c0e5caba217a0281cd264229b226839c216ad4a31d8266a3497cf2d688e0d8f"
+      "registry_manifest_digest": "sha256:8c0de6537c2923c224cebee842da031dfd576e832e00cee87c5d4ec5f0c0dcd6",
+      "registry_revision": "sha256:2889750f8ebca18dfd999f977b61025a0f6bbd8784af34ba36df8211233bce25"
     },
     {
       "schema_version": 1,
@@ -48,7 +64,7 @@
       "package_manifest_path": "library/tmdb/package.kedi",
       "status": "active",
       "registry_manifest_digest": "sha256:31dbf4f5101bef2adaf0cc13dce03d88f7f804f23698df9ae40edafc254d0754",
-      "registry_revision": "sha256:8c0e5caba217a0281cd264229b226839c216ad4a31d8266a3497cf2d688e0d8f"
+      "registry_revision": "sha256:2889750f8ebca18dfd999f977b61025a0f6bbd8784af34ba36df8211233bce25"
     }
   ]
 }

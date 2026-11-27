@@ -7,6 +7,13 @@
       "verified_commit": "e483844cf12fca56c131a8a8a03c1ca5e40948a7",
       "status": "superseded",
       "reason": "0.1.1 identifies the bridge's model requests as kedi-pi, with pi's install report and attribution off."
+    },
+    {
+      "version": "0.1.1",
+      "repository": "https://github.com/kedi-lang/json-rpc",
+      "verified_commit": "ae58e1d5f106d62e505367696be8e27f82ceaa3e",
+      "status": "superseded",
+      "reason": "0.1.2 compacts pi sessions natively when Kedi asks (compaction_mode: native, Kedi 0.1.7)."
     }
   ]
 }

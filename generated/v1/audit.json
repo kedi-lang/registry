@@ -1,7 +1,14 @@
 {
   "schema_version": 1,
-  "registry_revision": "sha256:8c0e5caba217a0281cd264229b226839c216ad4a31d8266a3497cf2d688e0d8f",
+  "registry_revision": "sha256:2889750f8ebca18dfd999f977b61025a0f6bbd8784af34ba36df8211233bce25",
   "entries": [
+    {
+      "name": "hermes",
+      "version": "0.1.0",
+      "repository": "https://github.com/kedi-lang/json-rpc",
+      "verified_commit": "0e8b80cb9b1b96c237afe52b74e9b254f8102720",
+      "status": "active"
+    },
     {
       "name": "logfire",
       "version": "0.1.0",
@@ -11,10 +18,18 @@
     },
     {
       "name": "pi",
+      "version": "0.1.2",
+      "repository": "https://github.com/kedi-lang/json-rpc",
+      "verified_commit": "049ddc679f6b9fea6d1328b35825278212d13fea",
+      "status": "active"
+    },
+    {
+      "name": "pi",
       "version": "0.1.1",
       "repository": "https://github.com/kedi-lang/json-rpc",
       "verified_commit": "ae58e1d5f106d62e505367696be8e27f82ceaa3e",
-      "status": "active"
+      "status": "superseded",
+      "reason": "0.1.2 compacts pi sessions natively when Kedi asks (compaction_mode: native, Kedi 0.1.7)."
     },
     {
       "name": "pi",

@@ -32,7 +32,8 @@ or `~/.pi/agent/auth.json`.
 ## What Kedi keeps
 
 - Every model request pi makes is admitted by Kedi and counted, including fallback
-  attempts. pi's own retries, automatic compaction and prompt cache warming are off.
+  attempts. pi's own retries and prompt cache warming are off, and pi compacts only
+  when Kedi asks (`compaction_mode: native`, Kedi 0.1.7 or newer).
 - pi's tools (`read`, `grep`, `find`, `ls`, `edit`, `write`, `bash`) and the tools of
   Kedi's `> mcp:` servers run under Kedi's hooks, approval and budgets.
 - The model sees Kedi's text: no discovered pi extensions, skills, prompt templates

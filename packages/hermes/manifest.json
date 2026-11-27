@@ -1,0 +1,14 @@
+{
+  "schema_version": 1,
+  "name": "hermes",
+  "version": "0.1.0",
+  "description": "Run Kedi programs on Hermes Agent (Nous Research): > import: hermes, then > agent: hermes. Every model request Hermes makes is admitted by Kedi, and Hermes runs in an environment of the package's own.",
+  "author": {
+    "name": "Kedi Programming Language",
+    "contact": "https://github.com/kedi-lang/json-rpc/issues"
+  },
+  "repository": "https://github.com/kedi-lang/json-rpc",
+  "verified_commit": "0e8b80cb9b1b96c237afe52b74e9b254f8102720",
+  "package_manifest_path": "packages/hermes/package.kedi",
+  "status": "active"
+}

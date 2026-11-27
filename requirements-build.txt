@@ -1,2 +1,2 @@
-kedi==0.1.6
+kedi==0.1.7
 markdown-it-py==4.2.0
