@@ -1,0 +1,70 @@
+{
+  "schema_version": 1,
+  "registry_revision": "sha256:928b03f960dd9402cf3a7673638fbf0453cab56fc3855cc465b3337368fb100a",
+  "packages": [
+    {
+      "schema_version": 1,
+      "name": "fast_agent",
+      "version": "0.1.2",
+      "description": "Run Kedi programs on fast-agent: > import: fast_agent, then > agent: fast_agent. Kedi admits every model request, and fast-agent's own tools and code mode run under Kedi's approval.",
+      "author": {
+        "name": "Kedi Programming Language",
+        "contact": "https://github.com/kedi-lang/json-rpc/issues"
+      },
+      "repository": "https://github.com/kedi-lang/json-rpc",
+      "verified_commit": "ac67bf8dd04d27f5b9a890cda5e99a32af645405",
+      "package_manifest_path": "packages/fast_agent/package.kedi",
+      "status": "active",
+      "registry_manifest_digest": "sha256:621bf44c263535464f4f11187c268e9eaf50c81719ba3a879f17c126c9863a7c",
+      "registry_revision": "sha256:928b03f960dd9402cf3a7673638fbf0453cab56fc3855cc465b3337368fb100a"
+    },
+    {
+      "schema_version": 1,
+      "name": "logfire",
+      "version": "0.1.0",
+      "description": "Logfire tracing for Kedi programs: Pydantic AI model and tool spans, optional HTTPX instrumentation, and explicit telemetry flushing.",
+      "author": {
+        "name": "Kedi Programming Language",
+        "contact": "https://github.com/kedi-lang/registry/issues"
+      },
+      "repository": "https://github.com/kedi-lang/registry",
+      "verified_commit": "10bd3fa6329308457a5d473edb89d01739c6b52b",
+      "package_manifest_path": "library/logfire/package.kedi",
+      "status": "active",
+      "registry_manifest_digest": "sha256:139467fa98baae2be340d5d17bf55977125e9b2214eabbcace12e9d088abcbf7",
+      "registry_revision": "sha256:928b03f960dd9402cf3a7673638fbf0453cab56fc3855cc465b3337368fb100a"
+    },
+    {
+      "schema_version": 1,
+      "name": "pi",
+      "version": "0.1.3",
+      "description": "Run Kedi programs on the pi coding agent: > import: pi, then > agent: pi. pi's tools, MCP servers, sessions, media and code mode run under Kedi's approval, hooks and budgets.",
+      "author": {
+        "name": "Kedi Programming Language",
+        "contact": "https://github.com/kedi-lang/json-rpc/issues"
+      },
+      "repository": "https://github.com/kedi-lang/json-rpc",
+      "verified_commit": "4024156af77279f9560e6bd44100eed5423117e2",
+      "package_manifest_path": "packages/pi/package.kedi",
+      "status": "active",
+      "registry_manifest_digest": "sha256:f188113169081c8851c3c08f1a8e96c698d4cf52f6966fa2dae92ae54039e342",
+      "registry_revision": "sha256:928b03f960dd9402cf3a7673638fbf0453cab56fc3855cc465b3337368fb100a"
+    },
+    {
+      "schema_version": 1,
+      "name": "tmdb",
+      "version": "0.1.0",
+      "description": "Search films by title and retrieve directors, release dates, and runtimes from TMDB. Includes optional release-year disambiguation and automatic HTTPX installation.",
+      "author": {
+        "name": "Kedi Programming Language",
+        "contact": "https://github.com/kedi-lang/registry/issues"
+      },
+      "repository": "https://github.com/kedi-lang/registry",
+      "verified_commit": "887b28bed4f0052f2d25eac8accee152bcb37ba6",
+      "package_manifest_path": "library/tmdb/package.kedi",
+      "status": "active",
+      "registry_manifest_digest": "sha256:31dbf4f5101bef2adaf0cc13dce03d88f7f804f23698df9ae40edafc254d0754",
+      "registry_revision": "sha256:928b03f960dd9402cf3a7673638fbf0453cab56fc3855cc465b3337368fb100a"
+    }
+  ]
+}
