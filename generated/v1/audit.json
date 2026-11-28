@@ -1,13 +1,21 @@
 {
   "schema_version": 1,
-  "registry_revision": "sha256:8f912b8f625b0ec025e45dc7b064e0aae0c584ab0c4be83dd25dfdef36cb6047",
+  "registry_revision": "sha256:68db9e56217ba517c83b3321b2dd0cac29a513238b05d4f1161dc847c3b00c04",
   "entries": [
+    {
+      "name": "fast_agent",
+      "version": "0.1.1",
+      "repository": "https://github.com/kedi-lang/json-rpc",
+      "verified_commit": "8b21d5ccab8394fc01bea578d94c757d4b5c48f5",
+      "status": "active"
+    },
     {
       "name": "fast_agent",
       "version": "0.1.0",
       "repository": "https://github.com/kedi-lang/json-rpc",
       "verified_commit": "f19dcdf969f1cd19561803d5d0a5a3527fe922d8",
-      "status": "active"
+      "status": "superseded",
+      "reason": "0.1.1 gives the model fast-agent's own file tools and shell, each under Kedi's approval, as pi's are."
     },
     {
       "name": "hermes",

@@ -40,12 +40,14 @@ endpoint.
 - **Model requests.** Every model request fast-agent makes is admitted by Kedi before it leaves
   the process. fast-agent's own retries are off, and a request it would send again behind
   Kedi's back is refused at the wire.
-- **Tools.** Kedi's tools and its `> mcp:` servers' tools run under Kedi's hooks, approval and
-  budgets. A tool fast-agent would add on its own is refused.
+- **Tools.** Kedi's tools, its `> mcp:` servers' tools and fast-agent's own file tools and
+  shell run under Kedi's hooks, approval and budgets. Reading a file is `read_only`, writing or
+  editing one `mutating`, a shell command `sensitive`. fast-agent's tools work in the current
+  directory. Any other tool fast-agent would add on its own is refused.
 - **Code mode.** `> codemode: enabled` runs fast-agent's own code mode: the model writes Python
-  for fast-agent's sandbox, whose functions are Kedi's tools, and each call from code goes
-  through Kedi as a direct call does. The sandbox has no file, shell, network or environment
-  access.
+  for fast-agent's sandbox, whose functions are the same tools, and each call from code goes
+  through Kedi as a direct call does. Code reaches files and the shell only through those
+  functions.
 - **Run features.** Structured outputs, sessions, transcripts, compaction, live input,
   interrupts, model fallback, effort, images and Kedi-managed subagents work.
 - **Home.** fast-agent's home is a directory of the package's own, not `~/.fast-agent`.
