@@ -3,7 +3,9 @@
 
 from __future__ import annotations
 
+import argparse
 import json
+import subprocess
 from pathlib import Path
 from typing import Any
 
@@ -55,9 +57,54 @@ def verify_snapshot(api: Path) -> None:
         raise ValueError("Audit and index package names do not match")
 
 
+def verify_adapters(api: Path, revision: str, base: dict[str, Any] | None = None) -> None:
+    """adapters.json binds each adapter shortname to one package, never a reserved name, and
+    keeps every binding ``base`` (the target branch's file) had."""
+
+    adapters_file = _load(api / "adapters.json")
+    if adapters_file.get("registry_revision") != revision:
+        raise ValueError("Registry revision mismatch in adapters.json")
+    bindings, reserved = adapters_file.get("adapters"), adapters_file.get("reserved")
+    if not isinstance(bindings, dict) or not all(
+        isinstance(name, str) and isinstance(package, str) for name, package in bindings.items()
+    ):
+        raise ValueError("adapters.json must map adapter shortnames to package names")
+    if not isinstance(reserved, list) or not all(isinstance(name, str) for name in reserved):
+        raise ValueError("adapters.json must list the reserved adapter shortnames")
+    if taken := sorted(set(bindings) & set(reserved)):
+        raise ValueError(f"adapters.json binds reserved adapter shortnames: {', '.join(taken)}")
+    if base is None:
+        return
+    for name, package in (base.get("adapters") or {}).items():
+        if bindings.get(name) != package:
+            raise ValueError(
+                f"adapter shortname {name!r} belongs to {package}; "
+                f"this change {'rebinds' if name in bindings else 'drops'} it"
+            )
+    if dropped := sorted(set(base.get("reserved") or []) - set(reserved)):
+        raise ValueError(f"reserved adapter shortnames were dropped: {', '.join(dropped)}")
+
+
+def _base_adapters(ref: str, root: Path) -> dict[str, Any] | None:
+    shown = subprocess.run(
+        ["git", "show", f"{ref}:generated/v1/adapters.json"],
+        cwd=root,
+        capture_output=True,
+        text=True,
+        check=False,
+    )
+    return json.loads(shown.stdout) if shown.returncode == 0 else None
+
+
 def main() -> None:
+    parser = argparse.ArgumentParser(description="Check the generated registry snapshot.")
+    parser.add_argument("--base", help="a Git ref whose adapter shortname bindings must remain")
+    args = parser.parse_args()
     root = Path(__file__).resolve().parents[1]
-    verify_snapshot(root / "generated" / "v1")
+    api = root / "generated" / "v1"
+    verify_snapshot(api)
+    revision = _load(api / "revision.json")["registry_revision"]
+    verify_adapters(api, revision, _base_adapters(args.base, root) if args.base else None)
     print("Registry snapshot is internally consistent")
 
 

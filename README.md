@@ -19,6 +19,7 @@ generated/v1/
   revision.json       lightweight browser cache invalidation pointer
   index.json          searchable package catalog
   audit.json          current and historical commit status
+  adapters.json       adapter shortnames, each bound to its package for good, and the reserved ones
   package/<name>.json install record consumed by Kedi
   details/<name>.json rendered README and declared package metadata
 web/                   static registry interface
@@ -36,6 +37,13 @@ python scripts/build_registry.py
 The builder validates every source record and writes deterministic JSON. Pass
 `--revision "$GITHUB_SHA"` in CI to bind generated records to the registry
 commit that published them.
+
+Adapter shortnames: every revision's `adapters:` names, current or historical,
+are bound to their package in `adapters.json`. A binding is never dropped, even
+when its package is yanked, revoked or removed, so no other package can take the
+name over. A package that declares a reserved name (Kedi's built-in adapters,
+`webgpu`, `dspy`) or another package's name fails the build, and CI checks that a
+change keeps every binding of the commit it replaces.
 
 Building requires Kedi's manifest parser and `markdown-it-py`; serving the
 generated website requires only Python's standard library. When developing

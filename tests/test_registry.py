@@ -3,6 +3,7 @@ from __future__ import annotations
 import importlib.util
 import json
 import re
+import shutil
 import threading
 import unittest
 from html.parser import HTMLParser
@@ -66,6 +67,122 @@ def _write_package(root: Path, *, name: str = "tmdb") -> None:
     (package / "manifest.json").write_text(json.dumps(manifest), encoding="utf-8")
     (package / "README.md").write_text("# tmdb\n", encoding="utf-8")
     (package / "LICENSE").write_text("MIT\n", encoding="utf-8")
+
+
+verifier = _load_module("registry_verifier", ROOT / "scripts" / "verify_generated.py")
+
+
+def _adapter_source(name: str, *shortnames: str) -> str:
+    lines = [f"> package: {name}:", "  version: 0.1.0", f"  source: src/{name}", "  license: MIT"]
+    if shortnames:
+        lines.append("  adapters:")
+        for shortname in shortnames:
+            lines += [f"    {shortname}:", "      kind: agent", "      command: node bridge.mjs"]
+    return "\n".join(lines) + "\n"
+
+
+class AdapterShortnameTests(unittest.TestCase):
+    """Each adapter shortname belongs to the package that first declared it, for good."""
+
+    def build(self, root: Path, sources: dict[str, str]) -> dict:
+        def fetch(record):
+            return sources[record["verified_commit"]]
+
+        with patch.object(builder, "fetch_package_manifest", side_effect=fetch):
+            builder.build_registry(root, revision="rev")
+        return json.loads((root / "generated/v1/adapters.json").read_text())
+
+    def package(self, root: Path, name: str, commit: str, revisions: list | None = None) -> None:
+        _write_package(root, name=name)
+        manifest_path = root / "packages" / name / "manifest.json"
+        manifest = json.loads(manifest_path.read_text())
+        manifest["verified_commit"] = commit
+        manifest_path.write_text(json.dumps(manifest), encoding="utf-8")
+        if revisions:
+            ledger = {"schema_version": 1, "revisions": revisions}
+            (root / "packages" / name / "revisions.json").write_text(json.dumps(ledger))
+
+    def test_bindings_and_reserved_names_are_generated(self) -> None:
+        with TemporaryDirectory() as temporary:
+            root = Path(temporary)
+            self.package(root, "alpha", "a" * 40)
+            self.package(root, "beta", "b" * 40)
+            adapters = self.build(
+                root, {"a" * 40: _adapter_source("alpha", "alpha"), "b" * 40: _adapter_source("beta")}
+            )
+            self.assertEqual(adapters["adapters"], {"alpha": "alpha"})
+            self.assertTrue({"pydantic", "rpc", "dspy", "webgpu"} <= set(adapters["reserved"]))
+            verifier.verify_adapters(root / "generated/v1", "rev")
+
+    def test_two_packages_cannot_declare_one_shortname(self) -> None:
+        with TemporaryDirectory() as temporary:
+            root = Path(temporary)
+            self.package(root, "alpha", "a" * 40)
+            self.package(root, "beta", "b" * 40)
+            sources = {"a" * 40: _adapter_source("alpha", "shared"), "b" * 40: _adapter_source("beta", "shared")}
+            with self.assertRaisesRegex(builder.BuildError, "'shared', which belongs to alpha"):
+                self.build(root, sources)
+
+    def test_an_in_tree_adapter_name_is_reserved(self) -> None:
+        with TemporaryDirectory() as temporary:
+            root = Path(temporary)
+            self.package(root, "alpha", "a" * 40)
+            with self.assertRaisesRegex(builder.BuildError, "reserved adapter shortname 'webgpu'"):
+                self.build(root, {"a" * 40: _adapter_source("alpha", "webgpu")})
+
+    def test_an_old_revision_keeps_its_names(self) -> None:
+        with TemporaryDirectory() as temporary:
+            root = Path(temporary)
+            old = {
+                "version": "0.0.9",
+                "repository": "https://github.com/kedi-lang/example-package",
+                "verified_commit": "c" * 40,
+                "status": "yanked",
+            }
+            self.package(root, "alpha", "a" * 40, revisions=[old])
+            self.package(root, "beta", "b" * 40)
+            sources = {
+                "a" * 40: _adapter_source("alpha"),
+                "c" * 40: _adapter_source("alpha", "legacy"),
+                "b" * 40: _adapter_source("beta", "legacy"),
+            }
+            with self.assertRaisesRegex(builder.BuildError, "'legacy', which belongs to alpha"):
+                self.build(root, sources)
+
+    def test_a_binding_outlives_its_package(self) -> None:
+        with TemporaryDirectory() as temporary:
+            root = Path(temporary)
+            self.package(root, "alpha", "a" * 40)
+            self.build(root, {"a" * 40: _adapter_source("alpha", "solo")})
+            shutil.rmtree(root / "packages" / "alpha")
+            self.package(root, "gamma", "d" * 40)
+            kept = self.build(root, {"d" * 40: _adapter_source("gamma")})
+            self.assertEqual(kept["adapters"], {"solo": "alpha"})
+            self.package(root, "beta", "b" * 40)
+            sources = {"d" * 40: _adapter_source("gamma"), "b" * 40: _adapter_source("beta", "solo")}
+            with self.assertRaisesRegex(builder.BuildError, "'solo', which belongs to alpha"):
+                self.build(root, sources)
+
+    def test_verification_refuses_a_dropped_or_rebound_name(self) -> None:
+        with TemporaryDirectory() as temporary:
+            api = Path(temporary)
+            base = {"adapters": {"solo": "alpha"}, "reserved": ["pydantic"]}
+
+            def write(adapters: dict, reserved: list) -> None:
+                document = {"registry_revision": "rev", "adapters": adapters, "reserved": reserved}
+                (api / "adapters.json").write_text(json.dumps(document))
+
+            write({"solo": "alpha", "duo": "beta"}, ["pydantic"])
+            verifier.verify_adapters(api, "rev", base)
+            for adapters, reserved, problem in (
+                ({}, ["pydantic"], "drops"),
+                ({"solo": "beta"}, ["pydantic"], "rebinds"),
+                ({"solo": "alpha"}, [], "reserved adapter shortnames were dropped"),
+                ({"solo": "alpha", "pydantic": "beta"}, ["pydantic"], "binds reserved"),
+            ):
+                write(adapters, reserved)
+                with self.assertRaisesRegex(ValueError, problem):
+                    verifier.verify_adapters(api, "rev", base)
 
 
 class RegistryBuildTests(unittest.TestCase):

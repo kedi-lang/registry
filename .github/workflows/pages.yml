@@ -35,7 +35,18 @@ jobs:
 
       - name: Verify registry snapshot and publication
         run: |
-          python scripts/verify_generated.py
+          # An adapter shortname stays bound to its package: compare with what this change replaces.
+          case "${{ github.event_name }}" in
+            pull_request) base="${{ github.base_ref }}" ;;
+            push) base="${{ github.event.before }}" ;;
+            *) base="" ;;
+          esac
+          if [ -n "$base" ] && [ "$base" != "0000000000000000000000000000000000000000" ]; then
+            git fetch --depth=1 origin "$base"
+            python scripts/verify_generated.py --base FETCH_HEAD
+          else
+            python scripts/verify_generated.py
+          fi
           python -m unittest discover -s tests -p 'test_build_site.py' -v
           node --test tests/registry-client.test.mjs
 

@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "registry_revision": "sha256:17b353ccbe43b814764f131941ff04bbd77939f8e1072551efbbba0f34b74338",
+  "registry_revision": "sha256:928b03f960dd9402cf3a7673638fbf0453cab56fc3855cc465b3337368fb100a",
   "entries": [
     {
       "name": "fast_agent",

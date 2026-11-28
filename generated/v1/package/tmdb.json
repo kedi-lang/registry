@@ -12,5 +12,5 @@
   "package_manifest_path": "library/tmdb/package.kedi",
   "status": "active",
   "registry_manifest_digest": "sha256:31dbf4f5101bef2adaf0cc13dce03d88f7f804f23698df9ae40edafc254d0754",
-  "registry_revision": "sha256:17b353ccbe43b814764f131941ff04bbd77939f8e1072551efbbba0f34b74338"
+  "registry_revision": "sha256:928b03f960dd9402cf3a7673638fbf0453cab56fc3855cc465b3337368fb100a"
 }

@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "registry_revision": "sha256:17b353ccbe43b814764f131941ff04bbd77939f8e1072551efbbba0f34b74338",
+  "registry_revision": "sha256:928b03f960dd9402cf3a7673638fbf0453cab56fc3855cc465b3337368fb100a",
   "packages": [
     {
       "schema_version": 1,
@@ -16,7 +16,7 @@
       "package_manifest_path": "packages/fast_agent/package.kedi",
       "status": "active",
       "registry_manifest_digest": "sha256:621bf44c263535464f4f11187c268e9eaf50c81719ba3a879f17c126c9863a7c",
-      "registry_revision": "sha256:17b353ccbe43b814764f131941ff04bbd77939f8e1072551efbbba0f34b74338"
+      "registry_revision": "sha256:928b03f960dd9402cf3a7673638fbf0453cab56fc3855cc465b3337368fb100a"
     },
     {
       "schema_version": 1,
@@ -32,7 +32,7 @@
       "package_manifest_path": "library/logfire/package.kedi",
       "status": "active",
       "registry_manifest_digest": "sha256:139467fa98baae2be340d5d17bf55977125e9b2214eabbcace12e9d088abcbf7",
-      "registry_revision": "sha256:17b353ccbe43b814764f131941ff04bbd77939f8e1072551efbbba0f34b74338"
+      "registry_revision": "sha256:928b03f960dd9402cf3a7673638fbf0453cab56fc3855cc465b3337368fb100a"
     },
     {
       "schema_version": 1,
@@ -48,7 +48,7 @@
       "package_manifest_path": "packages/pi/package.kedi",
       "status": "active",
       "registry_manifest_digest": "sha256:f188113169081c8851c3c08f1a8e96c698d4cf52f6966fa2dae92ae54039e342",
-      "registry_revision": "sha256:17b353ccbe43b814764f131941ff04bbd77939f8e1072551efbbba0f34b74338"
+      "registry_revision": "sha256:928b03f960dd9402cf3a7673638fbf0453cab56fc3855cc465b3337368fb100a"
     },
     {
       "schema_version": 1,
@@ -64,7 +64,7 @@
       "package_manifest_path": "library/tmdb/package.kedi",
       "status": "active",
       "registry_manifest_digest": "sha256:31dbf4f5101bef2adaf0cc13dce03d88f7f804f23698df9ae40edafc254d0754",
-      "registry_revision": "sha256:17b353ccbe43b814764f131941ff04bbd77939f8e1072551efbbba0f34b74338"
+      "registry_revision": "sha256:928b03f960dd9402cf3a7673638fbf0453cab56fc3855cc465b3337368fb100a"
     }
   ]
 }
