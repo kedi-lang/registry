@@ -36,6 +36,9 @@ or `~/.pi/agent/auth.json`.
   when Kedi asks (`compaction_mode: native`, Kedi 0.1.7 or newer).
 - pi's tools (`read`, `grep`, `find`, `ls`, `edit`, `write`, `bash`) and the tools of
   Kedi's `> mcp:` servers run under Kedi's hooks, approval and budgets.
+- With `> codemode: enabled` (Kedi 0.1.8 or newer), the model writes JavaScript for pi's
+  QuickJS sandbox and reaches Kedi's tools only through that code; each call still runs
+  under Kedi's hooks, approval and budgets.
 - The model sees Kedi's text: no discovered pi extensions, skills, prompt templates
   or context files (`AGENTS.md`), and Kedi's text is never run as a pi command.
 - Structured outputs, Kedi's tools, `> effort:`, `> fallback:`, `temperature` and

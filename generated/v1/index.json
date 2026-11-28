@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "registry_revision": "sha256:4a9fbb7576e6ecec259f0b63f8aa88df4e4864991a65e63184ffbcc354b58e82",
+  "registry_revision": "sha256:076517684cc2434da4d8cd88ab8b8bb3ab9ee3308913b231366ac6b84106f868",
   "packages": [
     {
       "schema_version": 1,
@@ -16,7 +16,7 @@
       "package_manifest_path": "packages/fast_agent/package.kedi",
       "status": "active",
       "registry_manifest_digest": "sha256:621bf44c263535464f4f11187c268e9eaf50c81719ba3a879f17c126c9863a7c",
-      "registry_revision": "sha256:4a9fbb7576e6ecec259f0b63f8aa88df4e4864991a65e63184ffbcc354b58e82"
+      "registry_revision": "sha256:076517684cc2434da4d8cd88ab8b8bb3ab9ee3308913b231366ac6b84106f868"
     },
     {
       "schema_version": 1,
@@ -32,7 +32,7 @@
       "package_manifest_path": "packages/hermes/package.kedi",
       "status": "active",
       "registry_manifest_digest": "sha256:2d550db302c1cc9b929e552de0cc4438f28dec36ec8fe8558c2df120823a36d0",
-      "registry_revision": "sha256:4a9fbb7576e6ecec259f0b63f8aa88df4e4864991a65e63184ffbcc354b58e82"
+      "registry_revision": "sha256:076517684cc2434da4d8cd88ab8b8bb3ab9ee3308913b231366ac6b84106f868"
     },
     {
       "schema_version": 1,
@@ -48,23 +48,23 @@
       "package_manifest_path": "library/logfire/package.kedi",
       "status": "active",
       "registry_manifest_digest": "sha256:139467fa98baae2be340d5d17bf55977125e9b2214eabbcace12e9d088abcbf7",
-      "registry_revision": "sha256:4a9fbb7576e6ecec259f0b63f8aa88df4e4864991a65e63184ffbcc354b58e82"
+      "registry_revision": "sha256:076517684cc2434da4d8cd88ab8b8bb3ab9ee3308913b231366ac6b84106f868"
     },
     {
       "schema_version": 1,
       "name": "pi",
-      "version": "0.1.2",
-      "description": "Run Kedi programs on the pi coding agent: > import: pi, then > agent: pi. pi's tools, MCP servers, sessions and media run under Kedi's approval, hooks and budgets.",
+      "version": "0.1.3",
+      "description": "Run Kedi programs on the pi coding agent: > import: pi, then > agent: pi. pi's tools, MCP servers, sessions, media and code mode run under Kedi's approval, hooks and budgets.",
       "author": {
         "name": "Kedi Programming Language",
         "contact": "https://github.com/kedi-lang/json-rpc/issues"
       },
       "repository": "https://github.com/kedi-lang/json-rpc",
-      "verified_commit": "049ddc679f6b9fea6d1328b35825278212d13fea",
+      "verified_commit": "4024156af77279f9560e6bd44100eed5423117e2",
       "package_manifest_path": "packages/pi/package.kedi",
       "status": "active",
-      "registry_manifest_digest": "sha256:8c0de6537c2923c224cebee842da031dfd576e832e00cee87c5d4ec5f0c0dcd6",
-      "registry_revision": "sha256:4a9fbb7576e6ecec259f0b63f8aa88df4e4864991a65e63184ffbcc354b58e82"
+      "registry_manifest_digest": "sha256:f188113169081c8851c3c08f1a8e96c698d4cf52f6966fa2dae92ae54039e342",
+      "registry_revision": "sha256:076517684cc2434da4d8cd88ab8b8bb3ab9ee3308913b231366ac6b84106f868"
     },
     {
       "schema_version": 1,
@@ -80,7 +80,7 @@
       "package_manifest_path": "library/tmdb/package.kedi",
       "status": "active",
       "registry_manifest_digest": "sha256:31dbf4f5101bef2adaf0cc13dce03d88f7f804f23698df9ae40edafc254d0754",
-      "registry_revision": "sha256:4a9fbb7576e6ecec259f0b63f8aa88df4e4864991a65e63184ffbcc354b58e82"
+      "registry_revision": "sha256:076517684cc2434da4d8cd88ab8b8bb3ab9ee3308913b231366ac6b84106f868"
     }
   ]
 }

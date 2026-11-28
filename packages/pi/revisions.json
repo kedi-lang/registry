@@ -14,6 +14,13 @@
       "verified_commit": "ae58e1d5f106d62e505367696be8e27f82ceaa3e",
       "status": "superseded",
       "reason": "0.1.2 compacts pi sessions natively when Kedi asks (compaction_mode: native, Kedi 0.1.7)."
+    },
+    {
+      "version": "0.1.2",
+      "repository": "https://github.com/kedi-lang/json-rpc",
+      "verified_commit": "049ddc679f6b9fea6d1328b35825278212d13fea",
+      "status": "superseded",
+      "reason": "0.1.3 runs pi's code mode when the program turns it on (> codemode: enabled, Kedi 0.1.8)."
     }
   ]
 }
