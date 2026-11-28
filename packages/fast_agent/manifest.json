@@ -1,14 +1,14 @@
 {
   "schema_version": 1,
   "name": "fast_agent",
-  "version": "0.1.1",
+  "version": "0.1.2",
   "description": "Run Kedi programs on fast-agent: > import: fast_agent, then > agent: fast_agent. Kedi admits every model request, and fast-agent's own tools and code mode run under Kedi's approval.",
   "author": {
     "name": "Kedi Programming Language",
     "contact": "https://github.com/kedi-lang/json-rpc/issues"
   },
   "repository": "https://github.com/kedi-lang/json-rpc",
-  "verified_commit": "8b21d5ccab8394fc01bea578d94c757d4b5c48f5",
+  "verified_commit": "ac67bf8dd04d27f5b9a890cda5e99a32af645405",
   "package_manifest_path": "packages/fast_agent/package.kedi",
   "status": "active"
 }

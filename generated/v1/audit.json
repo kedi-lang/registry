@@ -1,12 +1,20 @@
 {
   "schema_version": 1,
-  "registry_revision": "sha256:68db9e56217ba517c83b3321b2dd0cac29a513238b05d4f1161dc847c3b00c04",
+  "registry_revision": "sha256:4a9fbb7576e6ecec259f0b63f8aa88df4e4864991a65e63184ffbcc354b58e82",
   "entries": [
     {
       "name": "fast_agent",
       "version": "0.1.1",
       "repository": "https://github.com/kedi-lang/json-rpc",
       "verified_commit": "8b21d5ccab8394fc01bea578d94c757d4b5c48f5",
+      "status": "superseded",
+      "reason": "0.1.2 gives structured answers through an output tool, so the model calls the program's tools first, and fails a run on a provider error (such as Google's 429) instead of hanging."
+    },
+    {
+      "name": "fast_agent",
+      "version": "0.1.2",
+      "repository": "https://github.com/kedi-lang/json-rpc",
+      "verified_commit": "ac67bf8dd04d27f5b9a890cda5e99a32af645405",
       "status": "active"
     },
     {
