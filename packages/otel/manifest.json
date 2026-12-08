@@ -1,0 +1,14 @@
+{
+  "schema_version": 1,
+  "name": "otel",
+  "version": "0.1.0",
+  "description": "OpenTelemetry for Kedi programs on three axes, Kedi's runtime, Pydantic AI and LangChain, with each model request recorded once.",
+  "author": {
+    "name": "Kedi Programming Language",
+    "contact": "https://github.com/kedi-lang/registry/issues"
+  },
+  "repository": "https://github.com/kedi-lang/registry",
+  "verified_commit": "3924290d4f32036ec4e81b730dd1815a7a1665a6",
+  "package_manifest_path": "library/otel/package.kedi",
+  "status": "active"
+}

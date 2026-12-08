@@ -12,5 +12,5 @@
   "package_manifest_path": "packages/fast_agent/package.kedi",
   "status": "active",
   "registry_manifest_digest": "sha256:621bf44c263535464f4f11187c268e9eaf50c81719ba3a879f17c126c9863a7c",
-  "registry_revision": "sha256:928b03f960dd9402cf3a7673638fbf0453cab56fc3855cc465b3337368fb100a"
+  "registry_revision": "sha256:64287a4a9fffa4e0de4f0f7eb019900de31c28a9749e9e53828cf8401247941d"
 }

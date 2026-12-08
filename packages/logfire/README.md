@@ -55,10 +55,9 @@ does not select a model or expose tools to an agent.
 `flush_logfire()` returns a boolean indicating whether pending telemetry was
 flushed within three seconds. Call it when finishing a short-lived program.
 
-This package instruments Pydantic AI and optionally HTTPX. Full Kedi runtime,
-artifact, and workflow instrumentation is provided separately by
-`opentelemetry-instrumentation-kedi`. When that instrumentor owns Pydantic AI
-instrumentation, configure Logfire directly rather than enabling that same
-integration a second time through this package.
+This package instruments Pydantic AI and optionally HTTPX. To trace Kedi's own
+runtime and LangChain too, add the [otel package](https://registry.kedi-lang.org/package/otel)
+and call `instrument_all()` after `configure_logfire()`: every span then goes to
+Logfire, and each model request is recorded once.
 
 The wrapper is MIT licensed. Its Python dependencies retain their own licenses.
