@@ -57,37 +57,52 @@ def verify_snapshot(api: Path) -> None:
         raise ValueError("Audit and index package names do not match")
 
 
-def verify_adapters(api: Path, revision: str, base: dict[str, Any] | None = None) -> None:
-    """adapters.json binds each adapter shortname to one package, never a reserved name, and
-    keeps every binding ``base`` (the target branch's file) had."""
+BINDINGS = (
+    # (file, key, noun): adapters.json binds adapter shortnames, models.json model prefixes.
+    ("adapters.json", "adapters", "adapter shortname"),
+    ("models.json", "models", "model prefix"),
+)
 
-    adapters_file = _load(api / "adapters.json")
-    if adapters_file.get("registry_revision") != revision:
-        raise ValueError("Registry revision mismatch in adapters.json")
-    bindings, reserved = adapters_file.get("adapters"), adapters_file.get("reserved")
+
+def verify_bindings(
+    api: Path,
+    revision: str,
+    base: dict[str, Any] | None = None,
+    *,
+    filename: str = "adapters.json",
+    key: str = "adapters",
+    noun: str = "adapter shortname",
+) -> None:
+    """``filename`` binds each name to one package, never a reserved name, and keeps every
+    binding ``base`` (the target branch's file) had."""
+
+    document = _load(api / filename)
+    if document.get("registry_revision") != revision:
+        raise ValueError(f"Registry revision mismatch in {filename}")
+    bindings, reserved = document.get(key), document.get("reserved")
     if not isinstance(bindings, dict) or not all(
         isinstance(name, str) and isinstance(package, str) for name, package in bindings.items()
     ):
-        raise ValueError("adapters.json must map adapter shortnames to package names")
+        raise ValueError(f"{filename} must map each {noun} to a package name")
     if not isinstance(reserved, list) or not all(isinstance(name, str) for name in reserved):
-        raise ValueError("adapters.json must list the reserved adapter shortnames")
+        raise ValueError(f"{filename} must list its reserved names")
     if taken := sorted(set(bindings) & set(reserved)):
-        raise ValueError(f"adapters.json binds reserved adapter shortnames: {', '.join(taken)}")
+        raise ValueError(f"{filename} binds reserved names: {', '.join(taken)}")
     if base is None:
         return
-    for name, package in (base.get("adapters") or {}).items():
+    for name, package in (base.get(key) or {}).items():
         if bindings.get(name) != package:
             raise ValueError(
-                f"adapter shortname {name!r} belongs to {package}; "
+                f"{noun} {name!r} belongs to {package}; "
                 f"this change {'rebinds' if name in bindings else 'drops'} it"
             )
     if dropped := sorted(set(base.get("reserved") or []) - set(reserved)):
-        raise ValueError(f"reserved adapter shortnames were dropped: {', '.join(dropped)}")
+        raise ValueError(f"{filename} dropped reserved names: {', '.join(dropped)}")
 
 
-def _base_adapters(ref: str, root: Path) -> dict[str, Any] | None:
+def _base_file(ref: str, root: Path, filename: str) -> dict[str, Any] | None:
     shown = subprocess.run(
-        ["git", "show", f"{ref}:generated/v1/adapters.json"],
+        ["git", "show", f"{ref}:generated/v1/{filename}"],
         cwd=root,
         capture_output=True,
         text=True,
@@ -98,13 +113,17 @@ def _base_adapters(ref: str, root: Path) -> dict[str, Any] | None:
 
 def main() -> None:
     parser = argparse.ArgumentParser(description="Check the generated registry snapshot.")
-    parser.add_argument("--base", help="a Git ref whose adapter shortname bindings must remain")
+    parser.add_argument(
+        "--base", help="a Git ref whose adapter shortname and model prefix bindings must remain"
+    )
     args = parser.parse_args()
     root = Path(__file__).resolve().parents[1]
     api = root / "generated" / "v1"
     verify_snapshot(api)
     revision = _load(api / "revision.json")["registry_revision"]
-    verify_adapters(api, revision, _base_adapters(args.base, root) if args.base else None)
+    for filename, key, noun in BINDINGS:
+        base = _base_file(args.base, root, filename) if args.base else None
+        verify_bindings(api, revision, base, filename=filename, key=key, noun=noun)
     print("Registry snapshot is internally consistent")
 
 

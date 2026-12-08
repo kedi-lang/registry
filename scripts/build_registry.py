@@ -21,6 +21,7 @@ from kedi.lsp.features import SEMANTIC_TOKEN_TYPES, compute_semantic_tokens_full
 from kedi.agent_adapter.registry import known_adapter_shortnames
 from kedi.package_manifest import (
     RESERVED_ADAPTER_SHORTNAMES,
+    RESERVED_MODEL_PREFIXES,
     load_package_manifest,
     parse_python_requirement,
 )
@@ -437,43 +438,68 @@ def reserved_adapter_shortnames() -> list[str]:
     )
 
 
-def _declared_adapters(source: str) -> list[str]:
+def reserved_model_prefixes() -> list[str]:
+    """The model prefixes no package may declare, as Kedi refuses them: Kedi's own, the
+    frameworks' providers, and the built-in adapters' shortnames."""
+
+    return sorted({*RESERVED_MODEL_PREFIXES, *known_adapter_shortnames()})
+
+
+def _declared_names(source: str) -> tuple[list[str], list[str]]:
+    """A manifest's adapter shortnames and model prefixes."""
+
     with tempfile.TemporaryDirectory(prefix="registry-manifest-") as temporary:
         path = Path(temporary) / "package.kedi"
         path.write_text(source, encoding="utf-8")
         try:
-            return sorted(load_package_manifest(path).adapters)
+            metadata = load_package_manifest(path)
         except (ValueError, UnicodeError) as exc:
             raise BuildError(f"invalid package metadata: {exc}") from exc
+    return sorted(metadata.adapters), sorted(metadata.models)
 
 
-def adapter_bindings(
-    declared: list[tuple[str, str]], previous: dict[str, str]
+def name_bindings(
+    declared: list[tuple[str, str]],
+    previous: dict[str, str],
+    *,
+    reserved: list[str],
+    noun: str,
 ) -> dict[str, str]:
-    """Each adapter shortname, bound to the package that first declared it, for good: a binding
-    survives yank, revoke and removal, so no other package can take the name over."""
+    """Each name (an adapter shortname, a model prefix), bound to the package that first declared
+    it, for good: a binding survives yank, revoke and removal, so no other package can take the
+    name over."""
 
-    reserved = set(reserved_adapter_shortnames())
+    if taken := sorted(name for name in previous if name in reserved):
+        # Kedi reserved a name a package already holds: someone decides which way it goes.
+        raise BuildError(
+            f"the {noun} {', '.join(repr(name) for name in taken)} is reserved now but bound to "
+            f"{', '.join(sorted({previous[name] for name in taken}))}"
+        )
     bindings = dict(previous)
-    for package, shortname in declared:
-        if shortname in reserved:
-            raise BuildError(f"{package} declares the reserved adapter shortname {shortname!r}")
-        owner = bindings.setdefault(shortname, package)
+    for package, name in declared:
+        if name in reserved:
+            raise BuildError(f"{package} declares the reserved {noun} {name!r}")
+        owner = bindings.setdefault(name, package)
         if owner != package:
-            raise BuildError(
-                f"{package} declares the adapter shortname {shortname!r}, which belongs to {owner}"
-            )
+            raise BuildError(f"{package} declares the {noun} {name!r}, which belongs to {owner}")
     return dict(sorted(bindings.items()))
 
 
-def _previous_bindings(output_root: Path) -> dict[str, str]:
-    path = output_root / "adapters.json"
+BINDINGS = (
+    # (file, key, noun): adapters.json binds adapter shortnames, models.json model prefixes.
+    ("adapters.json", "adapters", "adapter shortname"),
+    ("models.json", "models", "model prefix"),
+)
+
+
+def _previous_bindings(output_root: Path, filename: str, key: str) -> dict[str, str]:
+    path = output_root / filename
     if not path.exists():
         return {}
-    adapters = _load_json(path).get("adapters")
-    if not isinstance(adapters, dict):
-        raise BuildError(f"{path} must map adapter shortnames to packages")
-    return {str(name): str(package) for name, package in adapters.items()}
+    bindings = _load_json(path).get(key)
+    if not isinstance(bindings, dict):
+        raise BuildError(f"{path} must map names to packages")
+    return {str(name): str(package) for name, package in bindings.items()}
 
 
 def build_registry(root: Path, *, revision: str | None = None) -> str:
@@ -515,10 +541,11 @@ def build_registry(root: Path, *, revision: str | None = None) -> str:
     if len(identities) != len(set(identities)):
         raise BuildError("audit ledger contains duplicate package/repository/commit identities")
 
-    # Adapter shortnames: every revision's, current or historical, binds its names.
+    # Adapter shortnames and model prefixes: every revision's, current or historical, binds its
+    # names.
     paths = {record["name"]: record["package_manifest_path"] for record in records}
     current = {(record["name"], record["verified_commit"]) for record in records}
-    declared: list[tuple[str, str]] = []
+    declared: dict[str, list[tuple[str, str]]] = {"adapters": [], "models": []}
     for entry in sorted(audit_entries, key=lambda item: (item["name"], item["verified_commit"])):
         key = (entry["name"], entry["verified_commit"])
         source = (
@@ -528,10 +555,23 @@ def build_registry(root: Path, *, revision: str | None = None) -> str:
         )
         if key not in current:
             digests.append(hashlib.sha256(source.encode()).hexdigest())
-        declared.extend((entry["name"], shortname) for shortname in _declared_adapters(source))
+        adapters, models = _declared_names(source)
+        declared["adapters"].extend((entry["name"], name) for name in adapters)
+        declared["models"].extend((entry["name"], name) for name in models)
     output_root = root / "generated" / "v1"
-    bindings = adapter_bindings(declared, _previous_bindings(output_root))
-    digests.append(f"adapters:{json.dumps(bindings, sort_keys=True)}")
+    reserved = {"adapters": reserved_adapter_shortnames(), "models": reserved_model_prefixes()}
+    bindings = {
+        key: name_bindings(
+            declared[key],
+            _previous_bindings(output_root, filename, key),
+            reserved=reserved[key],
+            noun=noun,
+        )
+        for filename, key, noun in BINDINGS
+    }
+    for _, key, _ in BINDINGS:
+        digests.append(f"{key}:{json.dumps(bindings[key], sort_keys=True)}")
+        digests.append(f"{key}-reserved:{json.dumps(reserved[key])}")
 
     if revision is None:
         payload = "\n".join(digests).encode()
@@ -566,15 +606,16 @@ def build_registry(root: Path, *, revision: str | None = None) -> str:
                 ),
             },
         )
-        _write_json(
-            stage / "adapters.json",
-            {
-                "schema_version": 1,
-                "registry_revision": revision,
-                "reserved": reserved_adapter_shortnames(),
-                "adapters": bindings,
-            },
-        )
+        for filename, key, _ in BINDINGS:
+            _write_json(
+                stage / filename,
+                {
+                    "schema_version": 1,
+                    "registry_revision": revision,
+                    "reserved": reserved[key],
+                    key: bindings[key],
+                },
+            )
         for record in records:
             _write_json(stage / "package" / f"{record['name']}.json", record)
             _write_json(

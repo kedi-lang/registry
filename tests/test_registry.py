@@ -112,7 +112,7 @@ class AdapterShortnameTests(unittest.TestCase):
             )
             self.assertEqual(adapters["adapters"], {"alpha": "alpha"})
             self.assertTrue({"pydantic", "rpc", "dspy", "webgpu"} <= set(adapters["reserved"]))
-            verifier.verify_adapters(root / "generated/v1", "rev")
+            verifier.verify_bindings(root / "generated/v1", "rev")
 
     def test_two_packages_cannot_declare_one_shortname(self) -> None:
         with TemporaryDirectory() as temporary:
@@ -173,16 +173,170 @@ class AdapterShortnameTests(unittest.TestCase):
                 (api / "adapters.json").write_text(json.dumps(document))
 
             write({"solo": "alpha", "duo": "beta"}, ["pydantic"])
-            verifier.verify_adapters(api, "rev", base)
+            verifier.verify_bindings(api, "rev", base)
             for adapters, reserved, problem in (
                 ({}, ["pydantic"], "drops"),
                 ({"solo": "beta"}, ["pydantic"], "rebinds"),
-                ({"solo": "alpha"}, [], "reserved adapter shortnames were dropped"),
+                ({"solo": "alpha"}, [], "adapters.json dropped reserved names"),
                 ({"solo": "alpha", "pydantic": "beta"}, ["pydantic"], "binds reserved"),
             ):
                 write(adapters, reserved)
                 with self.assertRaisesRegex(ValueError, problem):
-                    verifier.verify_adapters(api, "rev", base)
+                    verifier.verify_bindings(api, "rev", base)
+
+
+def _model_source(name: str, *prefixes: str) -> str:
+    lines = [f"> package: {name}:", "  version: 0.1.0", f"  source: src/{name}", "  license: MIT"]
+    if prefixes:
+        lines.append("  models:")
+        for prefix in prefixes:
+            lines += [f"    {prefix}:", f"      pydantic: {name}_models:Model"]
+    return "\n".join(lines) + "\n"
+
+
+class ModelPrefixTests(AdapterShortnameTests):
+    """Each model prefix belongs to the package that first declared it, for good, as adapter
+    shortnames do."""
+
+    def build(self, root: Path, sources: dict[str, str]) -> dict:
+        super().build(root, sources)
+        return json.loads((root / "generated/v1/models.json").read_text())
+
+    def test_bindings_and_reserved_names_are_generated(self) -> None:
+        with TemporaryDirectory() as temporary:
+            root = Path(temporary)
+            self.package(root, "alpha", "a" * 40)
+            self.package(root, "beta", "b" * 40)
+            models = self.build(
+                root, {"a" * 40: _model_source("alpha", "fal"), "b" * 40: _model_source("beta")}
+            )
+            self.assertEqual(models["models"], {"fal": "alpha"})
+            # Kedi's own prefixes, the frameworks' providers and the built-in adapters' names.
+            self.assertTrue({"codex", "openai", "google", "pydantic"} <= set(models["reserved"]))
+            verifier.verify_bindings(
+                root / "generated/v1", "rev", filename="models.json", key="models", noun="model prefix"
+            )
+
+    def test_two_packages_cannot_declare_one_shortname(self) -> None:
+        with TemporaryDirectory() as temporary:
+            root = Path(temporary)
+            self.package(root, "alpha", "a" * 40)
+            self.package(root, "beta", "b" * 40)
+            sources = {"a" * 40: _model_source("alpha", "shared"), "b" * 40: _model_source("beta", "shared")}
+            with self.assertRaisesRegex(builder.BuildError, "model prefix 'shared', which belongs to alpha"):
+                self.build(root, sources)
+
+    def test_an_in_tree_adapter_name_is_reserved(self) -> None:
+        # Kedi refuses a reserved prefix in the manifest itself; the registry reports it so.
+        with TemporaryDirectory() as temporary:
+            root = Path(temporary)
+            self.package(root, "alpha", "a" * 40)
+            with self.assertRaisesRegex(builder.BuildError, "invalid package metadata.*'openai'"):
+                self.build(root, {"a" * 40: _model_source("alpha", "openai")})
+
+    def test_a_reserved_prefix_kedi_accepts_is_still_refused(self) -> None:
+        with TemporaryDirectory() as temporary:
+            root = Path(temporary)
+            self.package(root, "alpha", "a" * 40)
+            with patch.object(builder, "reserved_model_prefixes", return_value=["fal"]):
+                with self.assertRaisesRegex(builder.BuildError, "reserved model prefix 'fal'"):
+                    self.build(root, {"a" * 40: _model_source("alpha", "fal")})
+
+    def test_an_old_revision_keeps_its_names(self) -> None:
+        with TemporaryDirectory() as temporary:
+            root = Path(temporary)
+            old = {
+                "version": "0.0.9",
+                "repository": "https://github.com/kedi-lang/example-package",
+                "verified_commit": "c" * 40,
+                "status": "yanked",
+            }
+            self.package(root, "alpha", "a" * 40, revisions=[old])
+            self.package(root, "beta", "b" * 40)
+            sources = {
+                "a" * 40: _model_source("alpha"),
+                "c" * 40: _model_source("alpha", "legacy"),
+                "b" * 40: _model_source("beta", "legacy"),
+            }
+            with self.assertRaisesRegex(builder.BuildError, "'legacy', which belongs to alpha"):
+                self.build(root, sources)
+
+    def test_a_binding_outlives_its_package(self) -> None:
+        with TemporaryDirectory() as temporary:
+            root = Path(temporary)
+            self.package(root, "alpha", "a" * 40)
+            self.build(root, {"a" * 40: _model_source("alpha", "solo")})
+            shutil.rmtree(root / "packages" / "alpha")
+            self.package(root, "gamma", "d" * 40)
+            kept = self.build(root, {"d" * 40: _model_source("gamma")})
+            self.assertEqual(kept["models"], {"solo": "alpha"})
+            self.package(root, "beta", "b" * 40)
+            sources = {"d" * 40: _model_source("gamma"), "b" * 40: _model_source("beta", "solo")}
+            with self.assertRaisesRegex(builder.BuildError, "'solo', which belongs to alpha"):
+                self.build(root, sources)
+
+    def test_a_bound_prefix_kedi_reserves_later_stops_the_build(self) -> None:
+        with TemporaryDirectory() as temporary:
+            root = Path(temporary)
+            self.package(root, "alpha", "a" * 40)
+            self.build(root, {"a" * 40: _model_source("alpha", "solo")})
+            shutil.rmtree(root / "packages" / "alpha")
+            self.package(root, "gamma", "d" * 40)
+            with patch.object(builder, "reserved_model_prefixes", return_value=["solo"]):
+                with self.assertRaisesRegex(builder.BuildError, "'solo' is reserved now but bound to alpha"):
+                    self.build(root, {"d" * 40: _model_source("gamma")})
+
+    def test_the_revision_covers_the_reserved_names(self) -> None:
+        with TemporaryDirectory() as temporary:
+            root = Path(temporary)
+            self.package(root, "alpha", "a" * 40)
+            sources = {"a" * 40: _model_source("alpha", "fal")}
+
+            def fetch(record):
+                return sources[record["verified_commit"]]
+
+            with patch.object(builder, "fetch_package_manifest", side_effect=fetch):
+                first = builder.build_registry(root)
+                again = builder.build_registry(root)
+                with patch.object(builder, "reserved_model_prefixes", return_value=["openai", "zzz"]):
+                    changed = builder.build_registry(root)
+            self.assertEqual(first, again)
+            self.assertNotEqual(first, changed)
+
+    def test_an_adapter_shortname_and_a_model_prefix_are_separate_names(self) -> None:
+        with TemporaryDirectory() as temporary:
+            root = Path(temporary)
+            self.package(root, "alpha", "a" * 40)
+            self.package(root, "beta", "b" * 40)
+            models = self.build(
+                root,
+                {"a" * 40: _adapter_source("alpha", "shared"), "b" * 40: _model_source("beta", "shared")},
+            )
+            self.assertEqual(models["models"], {"shared": "beta"})
+            adapters = json.loads((root / "generated/v1/adapters.json").read_text())
+            self.assertEqual(adapters["adapters"], {"shared": "alpha"})
+
+    def test_verification_refuses_a_dropped_or_rebound_name(self) -> None:
+        with TemporaryDirectory() as temporary:
+            api = Path(temporary)
+            base = {"models": {"solo": "alpha"}, "reserved": ["openai"]}
+
+            def write(models: dict, reserved: list) -> None:
+                document = {"registry_revision": "rev", "models": models, "reserved": reserved}
+                (api / "models.json").write_text(json.dumps(document))
+
+            check = {"filename": "models.json", "key": "models", "noun": "model prefix"}
+            write({"solo": "alpha", "duo": "beta"}, ["openai"])
+            verifier.verify_bindings(api, "rev", base, **check)
+            for models, reserved, problem in (
+                ({}, ["openai"], "model prefix 'solo' belongs to alpha; this change drops"),
+                ({"solo": "beta"}, ["openai"], "rebinds"),
+                ({"solo": "alpha"}, [], "models.json dropped reserved names"),
+                ({"solo": "alpha", "openai": "beta"}, ["openai"], "binds reserved"),
+            ):
+                write(models, reserved)
+                with self.assertRaisesRegex(ValueError, problem):
+                    verifier.verify_bindings(api, "rev", base, **check)
 
 
 class RegistryBuildTests(unittest.TestCase):
