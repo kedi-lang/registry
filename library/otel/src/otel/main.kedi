@@ -1,0 +1,37 @@
+```
+from opentelemetry.instrumentation import kedi as _otel
+```
+
+@instrument_all(capture_content: bool = `False`) -> None:
+  ###
+  Trace every axis: Kedi's runtime, Pydantic AI, and LangChain where it is
+  installed. Each model request is recorded once. Pass True to also record
+  prompts and answers on Pydantic AI's and LangChain's spans; once on, it
+  stays on.
+  ###
+  = `_otel.instrument_all(capture_content)`
+
+@instrument_kedi(capture_content: bool = `False`) -> None:
+  ###
+  Trace Kedi's runtime: programs, procedures, model calls and tools.
+  ###
+  = `_otel.instrument_kedi(capture_content)`
+
+@instrument_pydantic_ai(capture_content: bool = `False`) -> None:
+  ###
+  Trace Pydantic AI's agent runs, model requests and tools at their native
+  detail.
+  ###
+  = `_otel.instrument_pydantic_ai(capture_content)`
+
+@instrument_langchain(capture_content: bool = `False`) -> None:
+  ###
+  Trace LangChain's model requests, chains and tools (OpenLLMetry).
+  ###
+  = `_otel.instrument_langchain(capture_content)`
+
+> export:
+  instrument_all
+  instrument_kedi
+  instrument_pydantic_ai
+  instrument_langchain

@@ -1,0 +1,9 @@
+> package: otel:
+  author: Kedi Programming Language
+  contact: https://github.com/kedi-lang/registry/issues
+  version: 0.1.0
+  source: src/otel
+  python: python@3.11-3.14
+  license: MIT
+  python_dependencies:
+    opentelemetry-instrumentation-kedi[langchain,otlp]>=0.1.4,<0.2
