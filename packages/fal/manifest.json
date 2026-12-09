@@ -1,14 +1,14 @@
 {
   "schema_version": 1,
   "name": "fal",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "description": "fal models in Kedi: > model: fal/<endpoint> selects fal's image and speech endpoints on the Pydantic AI and LangChain adapters, with one submission per call and an optional spend cap.",
   "author": {
     "name": "Kedi Programming Language",
     "contact": "https://github.com/kedi-lang/kedi-fal/issues"
   },
   "repository": "https://github.com/kedi-lang/kedi-fal",
-  "verified_commit": "59c89dd1f3cd6f02b86ee7154858958af1cd41c1",
+  "verified_commit": "5b4bf89da8deb3b98bd7b60da9fb4053b4be2029",
   "package_manifest_path": "package.kedi",
   "status": "active"
 }

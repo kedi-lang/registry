@@ -9,7 +9,7 @@ on Kedi's Pydantic AI or LangChain adapter.
 kedi add fal
 ```
 
-Kedi installs `kedi-fal==0.1.0` into the Python interpreter running the command. It needs
+Kedi installs `kedi-fal==0.1.1` into the Python interpreter running the command. It needs
 Kedi 0.2.2 or later. Set `FAL_KEY` to your fal API key; keys belong in the environment, never
 in `.kedi` source.
 

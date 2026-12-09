@@ -1,0 +1,12 @@
+{
+  "schema_version": 1,
+  "revisions": [
+    {
+      "version": "0.1.0",
+      "repository": "https://github.com/kedi-lang/kedi-fal",
+      "verified_commit": "59c89dd1f3cd6f02b86ee7154858958af1cd41c1",
+      "status": "superseded",
+      "reason": "0.1.1 finds an endpoint of another owner, such as fal/xai/tts/v1; 0.1.0 failed on the 404 fal's catalog gives for the fal-ai/ id it looks up first."
+    }
+  ]
+}

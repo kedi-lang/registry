@@ -1,22 +1,22 @@
 {
   "schema_version": 1,
-  "registry_revision": "sha256:24266262e44f61075ef2d2bb803cac29016b561c857ca4a3b3f4d88a5a972568",
+  "registry_revision": "sha256:a296cc0184aa744aa6b731b4ce8a64e9c31027ac55b0ff96266a94db38bb78f7",
   "packages": [
     {
       "schema_version": 1,
       "name": "fal",
-      "version": "0.1.0",
+      "version": "0.1.1",
       "description": "fal models in Kedi: > model: fal/<endpoint> selects fal's image and speech endpoints on the Pydantic AI and LangChain adapters, with one submission per call and an optional spend cap.",
       "author": {
         "name": "Kedi Programming Language",
         "contact": "https://github.com/kedi-lang/kedi-fal/issues"
       },
       "repository": "https://github.com/kedi-lang/kedi-fal",
-      "verified_commit": "59c89dd1f3cd6f02b86ee7154858958af1cd41c1",
+      "verified_commit": "5b4bf89da8deb3b98bd7b60da9fb4053b4be2029",
       "package_manifest_path": "package.kedi",
       "status": "active",
-      "registry_manifest_digest": "sha256:655301549fbdec998fd467b30dd8bc4ce5eb7435e3b19494918b1e3a1bc202b5",
-      "registry_revision": "sha256:24266262e44f61075ef2d2bb803cac29016b561c857ca4a3b3f4d88a5a972568"
+      "registry_manifest_digest": "sha256:43d8a3174afcb7dd846a5dc257b71086bc7d178f6324ee12de4a86d6f015b35d",
+      "registry_revision": "sha256:a296cc0184aa744aa6b731b4ce8a64e9c31027ac55b0ff96266a94db38bb78f7"
     },
     {
       "schema_version": 1,
@@ -32,7 +32,7 @@
       "package_manifest_path": "packages/fast_agent/package.kedi",
       "status": "active",
       "registry_manifest_digest": "sha256:621bf44c263535464f4f11187c268e9eaf50c81719ba3a879f17c126c9863a7c",
-      "registry_revision": "sha256:24266262e44f61075ef2d2bb803cac29016b561c857ca4a3b3f4d88a5a972568"
+      "registry_revision": "sha256:a296cc0184aa744aa6b731b4ce8a64e9c31027ac55b0ff96266a94db38bb78f7"
     },
     {
       "schema_version": 1,
@@ -48,7 +48,7 @@
       "package_manifest_path": "library/logfire/package.kedi",
       "status": "active",
       "registry_manifest_digest": "sha256:139467fa98baae2be340d5d17bf55977125e9b2214eabbcace12e9d088abcbf7",
-      "registry_revision": "sha256:24266262e44f61075ef2d2bb803cac29016b561c857ca4a3b3f4d88a5a972568"
+      "registry_revision": "sha256:a296cc0184aa744aa6b731b4ce8a64e9c31027ac55b0ff96266a94db38bb78f7"
     },
     {
       "schema_version": 1,
@@ -64,7 +64,7 @@
       "package_manifest_path": "library/otel/package.kedi",
       "status": "active",
       "registry_manifest_digest": "sha256:34805a591150c78c5c91a83e535469db62e30ac9cc4ce00d45a5f35ba0cfc855",
-      "registry_revision": "sha256:24266262e44f61075ef2d2bb803cac29016b561c857ca4a3b3f4d88a5a972568"
+      "registry_revision": "sha256:a296cc0184aa744aa6b731b4ce8a64e9c31027ac55b0ff96266a94db38bb78f7"
     },
     {
       "schema_version": 1,
@@ -80,7 +80,7 @@
       "package_manifest_path": "packages/pi/package.kedi",
       "status": "active",
       "registry_manifest_digest": "sha256:f188113169081c8851c3c08f1a8e96c698d4cf52f6966fa2dae92ae54039e342",
-      "registry_revision": "sha256:24266262e44f61075ef2d2bb803cac29016b561c857ca4a3b3f4d88a5a972568"
+      "registry_revision": "sha256:a296cc0184aa744aa6b731b4ce8a64e9c31027ac55b0ff96266a94db38bb78f7"
     },
     {
       "schema_version": 1,
@@ -96,7 +96,7 @@
       "package_manifest_path": "library/tmdb/package.kedi",
       "status": "active",
       "registry_manifest_digest": "sha256:31dbf4f5101bef2adaf0cc13dce03d88f7f804f23698df9ae40edafc254d0754",
-      "registry_revision": "sha256:24266262e44f61075ef2d2bb803cac29016b561c857ca4a3b3f4d88a5a972568"
+      "registry_revision": "sha256:a296cc0184aa744aa6b731b4ce8a64e9c31027ac55b0ff96266a94db38bb78f7"
     }
   ]
 }
