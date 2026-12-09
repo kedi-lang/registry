@@ -1,0 +1,96 @@
+{
+  "schema_version": 1,
+  "registry_revision": "sha256:a296cc0184aa744aa6b731b4ce8a64e9c31027ac55b0ff96266a94db38bb78f7",
+  "entries": [
+    {
+      "name": "fal",
+      "version": "0.1.0",
+      "repository": "https://github.com/kedi-lang/kedi-fal",
+      "verified_commit": "59c89dd1f3cd6f02b86ee7154858958af1cd41c1",
+      "status": "superseded",
+      "reason": "0.1.1 finds an endpoint of another owner, such as fal/xai/tts/v1; 0.1.0 failed on the 404 fal's catalog gives for the fal-ai/ id it looks up first."
+    },
+    {
+      "name": "fal",
+      "version": "0.1.1",
+      "repository": "https://github.com/kedi-lang/kedi-fal",
+      "verified_commit": "5b4bf89da8deb3b98bd7b60da9fb4053b4be2029",
+      "status": "active"
+    },
+    {
+      "name": "fast_agent",
+      "version": "0.1.1",
+      "repository": "https://github.com/kedi-lang/json-rpc",
+      "verified_commit": "8b21d5ccab8394fc01bea578d94c757d4b5c48f5",
+      "status": "superseded",
+      "reason": "0.1.2 gives structured answers through an output tool, so the model calls the program's tools first, and fails a run on a provider error (such as Google's 429) instead of hanging."
+    },
+    {
+      "name": "fast_agent",
+      "version": "0.1.2",
+      "repository": "https://github.com/kedi-lang/json-rpc",
+      "verified_commit": "ac67bf8dd04d27f5b9a890cda5e99a32af645405",
+      "status": "active"
+    },
+    {
+      "name": "fast_agent",
+      "version": "0.1.0",
+      "repository": "https://github.com/kedi-lang/json-rpc",
+      "verified_commit": "f19dcdf969f1cd19561803d5d0a5a3527fe922d8",
+      "status": "superseded",
+      "reason": "0.1.1 gives the model fast-agent's own file tools and shell, each under Kedi's approval, as pi's are."
+    },
+    {
+      "name": "logfire",
+      "version": "0.1.0",
+      "repository": "https://github.com/kedi-lang/registry",
+      "verified_commit": "10bd3fa6329308457a5d473edb89d01739c6b52b",
+      "status": "active"
+    },
+    {
+      "name": "otel",
+      "version": "0.1.0",
+      "repository": "https://github.com/kedi-lang/registry",
+      "verified_commit": "3924290d4f32036ec4e81b730dd1815a7a1665a6",
+      "status": "active"
+    },
+    {
+      "name": "pi",
+      "version": "0.1.2",
+      "repository": "https://github.com/kedi-lang/json-rpc",
+      "verified_commit": "049ddc679f6b9fea6d1328b35825278212d13fea",
+      "status": "superseded",
+      "reason": "0.1.3 runs pi's code mode when the program turns it on (> codemode: enabled, Kedi 0.1.8)."
+    },
+    {
+      "name": "pi",
+      "version": "0.1.3",
+      "repository": "https://github.com/kedi-lang/json-rpc",
+      "verified_commit": "4024156af77279f9560e6bd44100eed5423117e2",
+      "status": "active"
+    },
+    {
+      "name": "pi",
+      "version": "0.1.1",
+      "repository": "https://github.com/kedi-lang/json-rpc",
+      "verified_commit": "ae58e1d5f106d62e505367696be8e27f82ceaa3e",
+      "status": "superseded",
+      "reason": "0.1.2 compacts pi sessions natively when Kedi asks (compaction_mode: native, Kedi 0.1.7)."
+    },
+    {
+      "name": "pi",
+      "version": "0.1.0",
+      "repository": "https://github.com/kedi-lang/json-rpc",
+      "verified_commit": "e483844cf12fca56c131a8a8a03c1ca5e40948a7",
+      "status": "superseded",
+      "reason": "0.1.1 identifies the bridge's model requests as kedi-pi, with pi's install report and attribution off."
+    },
+    {
+      "name": "tmdb",
+      "version": "0.1.0",
+      "repository": "https://github.com/kedi-lang/registry",
+      "verified_commit": "887b28bed4f0052f2d25eac8accee152bcb37ba6",
+      "status": "active"
+    }
+  ]
+}
